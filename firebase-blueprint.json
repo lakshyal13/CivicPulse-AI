@@ -1,0 +1,108 @@
+{
+  "entities": {
+    "Complaint": {
+      "title": "Complaint",
+      "description": "Citizen civic grievance complaint document with geolocation, AI triage, and resolution evidence",
+      "type": "object",
+      "properties": {
+        "complaintId": { "type": "string", "description": "Unique ticket ID" },
+        "citizenId": { "type": "string", "description": "ID of citizen who filed ticket" },
+        "citizenName": { "type": "string", "description": "Name of citizen" },
+        "citizenPhone": { "type": "string", "description": "Phone number" },
+        "category": { "type": "string", "description": "Grievance category" },
+        "subCategory": { "type": "string", "description": "Specific defect subcategory" },
+        "title": { "type": "string", "description": "Brief complaint title" },
+        "description": { "type": "string", "description": "Full complaint details" },
+        "status": { "type": "string", "description": "Complaint lifecycle status" },
+        "severity": { "type": "string", "description": "AI-detected defect severity" },
+        "slaDeadline": { "type": "string", "description": "SLA resolution deadline ISO timestamp" },
+        "createdAt": { "type": "string", "description": "Creation ISO timestamp" },
+        "updatedAt": { "type": "string", "description": "Last updated ISO timestamp" }
+      },
+      "required": ["complaintId", "citizenId", "category", "title", "status", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile for citizens and municipal authority staff",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "User identifier" },
+        "name": { "type": "string", "description": "User full name" },
+        "email": { "type": "string", "description": "User email address" },
+        "phone": { "type": "string", "description": "Contact phone" },
+        "role": { "type": "string", "description": "Role: CITIZEN, OFFICER, DEPARTMENT_ADMIN, SYSTEM_ADMIN" },
+        "createdAt": { "type": "string", "description": "Account registration ISO timestamp" }
+      },
+      "required": ["id", "name", "email", "role", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Cryptographic, immutable event ledger item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Audit log ID" },
+        "timestamp": { "type": "string", "description": "Event timestamp" },
+        "actor": { "type": "string", "description": "User or system executing action" },
+        "role": { "type": "string", "description": "Role of actor" },
+        "action": { "type": "string", "description": "Action code" },
+        "targetId": { "type": "string", "description": "Target complaint or config ID" },
+        "details": { "type": "string", "description": "Event description" }
+      },
+      "required": ["id", "timestamp", "actor", "action"]
+    },
+    "IssueCluster": {
+      "title": "IssueCluster",
+      "description": "Spatial cluster grouping nearby duplicate citizen complaints",
+      "type": "object",
+      "properties": {
+        "clusterId": { "type": "string", "description": "Cluster identifier" },
+        "primaryComplaintId": { "type": "string", "description": "Anchor complaint ticket" },
+        "category": { "type": "string", "description": "Defect category" },
+        "title": { "type": "string", "description": "Cluster title" },
+        "areaId": { "type": "string", "description": "Ward ID" },
+        "latitude": { "type": "number", "description": "Centroid latitude" },
+        "longitude": { "type": "number", "description": "Centroid longitude" },
+        "reportCount": { "type": "number", "description": "Number of grouped reports" },
+        "status": { "type": "string", "description": "Cluster resolution status" }
+      },
+      "required": ["clusterId", "category", "areaId", "status"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app alerts and notifications",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Notification ID" },
+        "recipientId": { "type": "string", "description": "Recipient user ID" },
+        "complaintId": { "type": "string", "description": "Associated complaint ticket" },
+        "title": { "type": "string", "description": "Alert title" },
+        "message": { "type": "string", "description": "Notification message" },
+        "read": { "type": "boolean", "description": "Read status flag" },
+        "timestamp": { "type": "string", "description": "Timestamp" }
+      },
+      "required": ["id", "recipientId", "title", "read", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/complaints/{complaintId}": {
+      "schema": "Complaint",
+      "description": "Civic complaints lodged by citizens, tracked and audited by municipal officers"
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Registered citizen and municipal authority profiles"
+    },
+    "/auditLogs/{logId}": {
+      "schema": "AuditLog",
+      "description": "Immutable administrative audit trail"
+    },
+    "/issueClusters/{clusterId}": {
+      "schema": "IssueCluster",
+      "description": "Geospatially clustered grievances for team dispatch"
+    },
+    "/notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "Notifications for complaints status changes and triage updates"
+    }
+  }
+}

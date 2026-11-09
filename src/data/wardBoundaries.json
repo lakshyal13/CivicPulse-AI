@@ -1,0 +1,167 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "wardId": "WARD-KOTHRUD",
+        "wardName": "Kothrud - Bavdhan Ward",
+        "zone": "Zone 3 (West Pune)",
+        "officeAddress": "PMC Kothrud Ward Office, Near Karve Statue, Pune 411038",
+        "activeManagerId": "MGR-014",
+        "activeManagerName": "Shri. S. Deshmukh"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [73.7800, 18.5200],
+            [73.8350, 18.5200],
+            [73.8400, 18.4850],
+            [73.7850, 18.4750],
+            [73.7650, 18.5050],
+            [73.7800, 18.5200]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "wardId": "WARD-SHIVAJINAGAR",
+        "wardName": "Shivajinagar - Ghole Road Ward",
+        "zone": "Zone 1 (Central Pune)",
+        "officeAddress": "PMC Ghole Road Ward Office, FC Road, Shivajinagar, Pune 411004",
+        "activeManagerId": "MGR-008",
+        "activeManagerName": "Shri. P. Shinde"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [73.8250, 18.5450],
+            [73.8650, 18.5450],
+            [73.8600, 18.5150],
+            [73.8300, 18.5150],
+            [73.8250, 18.5450]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "wardId": "WARD-AUNDH",
+        "wardName": "Aundh - Baner Ward",
+        "zone": "Zone 3 (North-West Pune)",
+        "officeAddress": "PMC Aundh Ward Office, DP Road, Aundh, Pune 411007",
+        "activeManagerId": "MGR-009",
+        "activeManagerName": "Smt. V. Gaikwad"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [73.7600, 18.5900],
+            [73.8250, 18.5850],
+            [73.8300, 18.5400],
+            [73.7700, 18.5350],
+            [73.7600, 18.5900]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "wardId": "WARD-SWARGATE",
+        "wardName": "Swargate - Dhankawadi Ward",
+        "zone": "Zone 2 (South Pune)",
+        "officeAddress": "PMC Dhankawadi - Sahakarnagar Ward Office, Pune 411043",
+        "activeManagerId": "MGR-012",
+        "activeManagerName": "Shri. A. Kadam"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [73.8300, 18.5050],
+            [73.8800, 18.5050],
+            [73.8800, 18.4400],
+            [73.8350, 18.4400],
+            [73.8300, 18.5050]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "wardId": "WARD-VIMAN",
+        "wardName": "Viman Nagar - Nagar Road Ward",
+        "zone": "Zone 4 (East Pune)",
+        "officeAddress": "PMC Nagar Road Ward Office, Ramwadi, Pune 411014",
+        "activeManagerId": "MGR-021",
+        "activeManagerName": "Shri. M. Joshi"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [73.8800, 18.5800],
+            [73.9450, 18.5800],
+            [73.9500, 18.5300],
+            [73.8850, 18.5300],
+            [73.8800, 18.5800]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "wardId": "WARD-HADAPSAR",
+        "wardName": "Hadapsar - Mundhwa Ward",
+        "zone": "Zone 5 (South-East Pune)",
+        "officeAddress": "PMC Hadapsar Ward Office, Gadital, Hadapsar, Pune 411028",
+        "activeManagerId": "MGR-025",
+        "activeManagerName": "Smt. S. More"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [73.8900, 18.5300],
+            [73.9700, 18.5300],
+            [73.9700, 18.4700],
+            [73.8900, 18.4700],
+            [73.8900, 18.5300]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "wardId": "WARD-KASBA",
+        "wardName": "Kasba - Vishrambaug Ward",
+        "zone": "Zone 1 (Old Pune Heritage)",
+        "officeAddress": "PMC Vishrambaug Wada Office, Sadashiv Peth, Pune 411030",
+        "activeManagerId": "MGR-002",
+        "activeManagerName": "Shri. R. Jagtap"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [73.8400, 18.5200],
+            [73.8750, 18.5200],
+            [73.8750, 18.4950],
+            [73.8400, 18.4950],
+            [73.8400, 18.5200]
+          ]
+        ]
+      }
+    }
+  ]
+}

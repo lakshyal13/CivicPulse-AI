@@ -1,0 +1,10 @@
+{
+  "name": "PuneCivicAI - Smart Civic Complaint Management System",
+  "description": "Android-first Multimodal AI Civic Issue Reporting, Prioritisation, Geo-Routing and Resolution Verification for Pune Municipal Corporation.",
+  "requestFramePermissions": [
+    "geolocation",
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

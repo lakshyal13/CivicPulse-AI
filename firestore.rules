@@ -1,0 +1,103 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidComplaint(data) {
+      return data is map &&
+        data.complaintId is string && data.complaintId.size() <= 64 &&
+        data.category is string && data.category.size() <= 64 &&
+        data.title is string && data.title.size() <= 300 &&
+        data.status is string && data.status.size() <= 32 &&
+        data.createdAt is string && data.createdAt.size() <= 64;
+    }
+
+    function isValidUserProfile(data) {
+      return data is map &&
+        data.id is string && data.id.size() <= 128 &&
+        data.name is string && data.name.size() <= 128 &&
+        data.email is string && data.email.size() <= 128 &&
+        data.role is string && data.role.size() <= 32;
+    }
+
+    function isValidAuditLog(data) {
+      return data is map &&
+        data.id is string && data.id.size() <= 128 &&
+        data.timestamp is string && data.timestamp.size() <= 64 &&
+        data.actor is string && data.actor.size() <= 128 &&
+        data.action is string && data.action.size() <= 64;
+    }
+
+    function isValidCluster(data) {
+      return data is map &&
+        data.clusterId is string && data.clusterId.size() <= 128 &&
+        data.category is string && data.category.size() <= 64 &&
+        data.status is string && data.status.size() <= 32;
+    }
+
+    function isValidNotification(data) {
+      return data is map &&
+        data.id is string && data.id.size() <= 128 &&
+        data.recipientId is string && data.recipientId.size() <= 128 &&
+        data.title is string && data.title.size() <= 200 &&
+        data.read is bool;
+    }
+
+    // Complaints collection
+    match /complaints/{complaintId} {
+      allow get: if isValidId(complaintId);
+      allow list: if true;
+      allow create: if isValidId(complaintId) && isValidComplaint(request.resource.data);
+      allow update: if isValidId(complaintId) && isValidComplaint(request.resource.data);
+      allow delete: if false; // Complaints must be archived/resolved, never deleted
+    }
+
+    // User profiles collection
+    match /users/{userId} {
+      allow get: if isValidId(userId);
+      allow list: if true;
+      allow create: if isValidId(userId) && isValidUserProfile(request.resource.data);
+      allow update: if isValidId(userId) && isValidUserProfile(request.resource.data);
+      allow delete: if false;
+    }
+
+    // Immutable audit logs
+    match /auditLogs/{logId} {
+      allow get: if isValidId(logId);
+      allow list: if true;
+      allow create: if isValidId(logId) && isValidAuditLog(request.resource.data);
+      allow update, delete: if false; // Immutable audit trail
+    }
+
+    // Spatial issue clusters
+    match /issueClusters/{clusterId} {
+      allow get: if isValidId(clusterId);
+      allow list: if true;
+      allow create: if isValidId(clusterId) && isValidCluster(request.resource.data);
+      allow update: if isValidId(clusterId) && isValidCluster(request.resource.data);
+      allow delete: if false;
+    }
+
+    // Notifications
+    match /notifications/{notificationId} {
+      allow get: if isValidId(notificationId);
+      allow list: if true;
+      allow create: if isValidId(notificationId) && isValidNotification(request.resource.data);
+      allow update: if isValidId(notificationId) && isValidNotification(request.resource.data);
+      allow delete: if false;
+    }
+
+    // System connection test endpoint
+    match /test/{docId} {
+      allow read, write: if isValidId(docId);
+    }
+  }
+}
